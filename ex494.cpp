@@ -7,6 +7,7 @@ int main()
     int n, x, soma;
     cin >> n;
     int matriz[n][n];
+    int linha, coluna;
     pair<int, int> valor1;
     pair<int, int> valor2;
     valor2.first = -1;
@@ -54,12 +55,20 @@ int main()
         }
         if (soma != x)
         {
-            soma -= matriz[i][n - 1];
-            x -= soma;
-            cout << x << " " << matriz[i][n - 1];
-            return 0;
+            linha = i;
+            break;
         }
-        // nao finalizado
     }
+    for(int i = 0; i<n; i++){
+        soma = 0;
+        for(int j = 0; j<n; j++){
+            soma+= matriz[j][i];
+        }
+        if(soma != x){
+            coluna = i;
+            break;
+        }
+    }
+    cout << x-(soma - matriz[linha][coluna]) << " " << matriz[linha][coluna] << endl;
     return 0;
 }
